@@ -55,15 +55,6 @@
       "installedAt": "2026-03-05T10:07:03.109Z",
       "updatedAt": "2026-03-08T11:00:30.804Z"
     },
-    "ast-grep-rule-crafter": {
-      "source": "Rabbit-Ivan/Ivan-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/Rabbit-Ivan/Ivan-skills.git",
-      "skillPath": "skills/ast-grep-rule-crafter/SKILL.md",
-      "skillFolderHash": "c2bae26ff1a92b1ea6e1d2b3cbf93865b7eecb87",
-      "installedAt": "2026-03-08T11:00:16.391Z",
-      "updatedAt": "2026-03-08T11:00:16.391Z"
-    },
     "benzenith-frontend-design": {
       "source": "Rabbit-Ivan/Ivan-skills",
       "sourceType": "github",
@@ -101,13 +92,13 @@
       "updatedAt": "2026-03-08T11:00:18.430Z"
     },
     "clean-code-reviewer": {
-      "source": "Rabbit-Ivan/Ivan-skills",
+      "source": "hylarucoder/hai-stack",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/Rabbit-Ivan/Ivan-skills.git",
+      "sourceUrl": "https://github.com/hylarucoder/hai-stack.git",
       "skillPath": "skills/clean-code-reviewer/SKILL.md",
-      "skillFolderHash": "ce3641d757f556581378fd05a98b3673bae34679",
+      "skillFolderHash": "6316504bcb9ad0120b88fc5f4194e3b165fdcbdb",
       "installedAt": "2026-03-08T11:00:18.929Z",
-      "updatedAt": "2026-03-08T11:00:18.929Z"
+      "updatedAt": "2026-07-10T09:04:31.571Z"
     },
     "cli-upgrade": {
       "source": "Rabbit-Ivan/Ivan-skills",
@@ -126,15 +117,6 @@
       "skillFolderHash": "d9df960e61fe2bafe9183e37de6f9f6b73b74087",
       "installedAt": "2026-03-08T11:00:19.923Z",
       "updatedAt": "2026-03-08T11:00:19.923Z"
-    },
-    "doc-consistency-reviewer": {
-      "source": "Rabbit-Ivan/Ivan-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/Rabbit-Ivan/Ivan-skills.git",
-      "skillPath": "skills/doc-consistency-reviewer/SKILL.md",
-      "skillFolderHash": "d2d125c8bbe9f29a781ed5bf6b133f9a54697f5d",
-      "installedAt": "2026-03-08T11:00:20.450Z",
-      "updatedAt": "2026-03-08T11:00:20.450Z"
     },
     "docx": {
       "source": "Rabbit-Ivan/Ivan-skills",
@@ -478,6 +460,177 @@
       "skillFolderHash": "92280d3eeb8e216045dfdae779865e6ac2f066b8",
       "installedAt": "2026-06-22T08:20:36.119Z",
       "updatedAt": "2026-06-22T08:20:36.119Z"
+    },
+    "create-visual-card": {
+      "source": "hylarucoder/hai-stack",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/hylarucoder/hai-stack.git",
+      "skillPath": "skills/create-visual-card/SKILL.md",
+      "skillFolderHash": "e6f937f708f5261df17075de51172f843b61c293",
+      "installedAt": "2026-07-10T09:04:31.573Z",
+      "updatedAt": "2026-07-10T09:04:31.573Z"
+    },
+    "entity-model-auditor": {
+      "source": "hylarucoder/hai-stack",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/hylarucoder/hai-stack.git",
+      "skillPath": "skills/entity-model-auditor/SKILL.md",
+      "skillFolderHash": "9912d6cc28b4edd81c5046e08a381264bc648d78",
+      "installedAt": "2026-07-10T09:04:31.574Z",
+      "updatedAt": "2026-07-10T09:04:31.574Z"
+    },
+    "geju": {
+      "source": "hylarucoder/hai-stack",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/hylarucoder/hai-stack.git",
+      "skillPath": "skills/geju/SKILL.md",
+      "skillFolderHash": "b8ed534dd88f876c9903a996c567f4a12d77f527",
+      "installedAt": "2026-07-10T09:04:31.574Z",
+      "updatedAt": "2026-07-10T09:04:31.574Z"
+    },
+    "goudi": {
+      "source": "hylarucoder/hai-stack",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/hylarucoder/hai-stack.git",
+      "skillPath": "skills/goudi/SKILL.md",
+      "skillFolderHash": "ae2b3a627d027e02a6d3bcc1baba93564172ed3c",
+      "installedAt": "2026-07-10T09:04:31.574Z",
+      "updatedAt": "2026-07-10T09:04:31.574Z"
+    },
+    "hai-architecture": {
+      "source": "hylarucoder/hai-stack",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/hylarucoder/hai-stack.git",
+      "skillPath": "skills/hai-architecture/SKILL.md",
+      "skillFolderHash": "96b72b883ea1e911aa0961b911fa88809e0e942b",
+      "installedAt": "2026-07-10T09:04:31.575Z",
+      "updatedAt": "2026-07-10T09:04:31.575Z"
+    },
+    "hai-ast-grep": {
+      "source": "hylarucoder/hai-stack",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/hylarucoder/hai-stack.git",
+      "skillPath": "skills/hai-ast-grep/SKILL.md",
+      "skillFolderHash": "461b1dcb56815e2373f620142ad6ffd163ce7400",
+      "installedAt": "2026-07-10T09:04:31.575Z",
+      "updatedAt": "2026-07-10T09:04:31.575Z"
+    },
+    "hai-audit-docs-against-code": {
+      "source": "hylarucoder/hai-stack",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/hylarucoder/hai-stack.git",
+      "skillPath": "skills/hai-audit-docs-against-code/SKILL.md",
+      "skillFolderHash": "494999662b265304da7b1da1caeb932c39ba92bc",
+      "installedAt": "2026-07-10T09:04:31.576Z",
+      "updatedAt": "2026-07-10T09:04:31.576Z"
+    },
+    "hai-audit-docs-internally": {
+      "source": "hylarucoder/hai-stack",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/hylarucoder/hai-stack.git",
+      "skillPath": "skills/hai-audit-docs-internally/SKILL.md",
+      "skillFolderHash": "ab47f0d38707a080f91399aa615d8b00133796bb",
+      "installedAt": "2026-07-10T09:04:31.576Z",
+      "updatedAt": "2026-07-10T09:04:31.576Z"
+    },
+    "hai-goal": {
+      "source": "hylarucoder/hai-stack",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/hylarucoder/hai-stack.git",
+      "skillPath": "skills/hai-goal/SKILL.md",
+      "skillFolderHash": "2fea78b0b3ead617f9365f35862fff670b504361",
+      "installedAt": "2026-07-10T09:04:31.577Z",
+      "updatedAt": "2026-07-10T09:04:31.577Z"
+    },
+    "hai-idea": {
+      "source": "hylarucoder/hai-stack",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/hylarucoder/hai-stack.git",
+      "skillPath": "skills/hai-idea/SKILL.md",
+      "skillFolderHash": "34e1e45390454e9636e74178624a4494d75fcef6",
+      "installedAt": "2026-07-10T09:04:31.577Z",
+      "updatedAt": "2026-07-10T09:04:31.577Z"
+    },
+    "hai-naming": {
+      "source": "hylarucoder/hai-stack",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/hylarucoder/hai-stack.git",
+      "skillPath": "skills/hai-naming/SKILL.md",
+      "skillFolderHash": "e340352eea0d204f4b16c11fae298a15a10c609a",
+      "installedAt": "2026-07-10T09:04:31.578Z",
+      "updatedAt": "2026-07-10T09:04:31.578Z"
+    },
+    "hai-prd": {
+      "source": "hylarucoder/hai-stack",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/hylarucoder/hai-stack.git",
+      "skillPath": "skills/hai-prd/SKILL.md",
+      "skillFolderHash": "9810e213f30beda9009c1e5b901b0d991453fe43",
+      "installedAt": "2026-07-10T09:04:31.578Z",
+      "updatedAt": "2026-07-10T09:04:31.578Z"
+    },
+    "hai-razor": {
+      "source": "hylarucoder/hai-stack",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/hylarucoder/hai-stack.git",
+      "skillPath": "skills/hai-razor/SKILL.md",
+      "skillFolderHash": "dfe99ca762f5542478ba707cb76bc94d00993715",
+      "installedAt": "2026-07-10T09:04:31.578Z",
+      "updatedAt": "2026-07-10T09:04:31.578Z"
+    },
+    "hai-rewrite-doc": {
+      "source": "hylarucoder/hai-stack",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/hylarucoder/hai-stack.git",
+      "skillPath": "skills/hai-rewrite-doc/SKILL.md",
+      "skillFolderHash": "9acd721846ba4e5efef7b53192152daf73867de0",
+      "installedAt": "2026-07-10T09:04:31.579Z",
+      "updatedAt": "2026-07-10T09:04:31.579Z"
+    },
+    "hai-ssot": {
+      "source": "hylarucoder/hai-stack",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/hylarucoder/hai-stack.git",
+      "skillPath": "skills/hai-ssot/SKILL.md",
+      "skillFolderHash": "309492e9f5a7366b4cfcac890da34d48cc55164d",
+      "installedAt": "2026-07-10T09:04:31.579Z",
+      "updatedAt": "2026-07-10T09:04:31.579Z"
+    },
+    "hai-tdd": {
+      "source": "hylarucoder/hai-stack",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/hylarucoder/hai-stack.git",
+      "skillPath": "skills/hai-tdd/SKILL.md",
+      "skillFolderHash": "6e0db0cc3a74951c3501efcbc35ea2eb6f8dcac0",
+      "installedAt": "2026-07-10T09:04:31.579Z",
+      "updatedAt": "2026-07-10T09:04:31.579Z"
+    },
+    "hai-visual-report": {
+      "source": "hylarucoder/hai-stack",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/hylarucoder/hai-stack.git",
+      "skillPath": "skills/hai-visual-report/SKILL.md",
+      "skillFolderHash": "b291e9af641ee07d9980a668534b1d35e240d855",
+      "installedAt": "2026-07-10T09:04:31.580Z",
+      "updatedAt": "2026-07-10T09:04:31.580Z"
+    },
+    "react-component-diagnosis": {
+      "source": "hylarucoder/hai-stack",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/hylarucoder/hai-stack.git",
+      "skillPath": "skills/react-component-diagnosis/SKILL.md",
+      "skillFolderHash": "4a6ad7319fe65ec0d0a0026cf85425ac2d2c3c8e",
+      "installedAt": "2026-07-10T09:04:31.580Z",
+      "updatedAt": "2026-07-10T09:04:31.580Z"
+    },
+    "readme-beautifier": {
+      "source": "hylarucoder/hai-stack",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/hylarucoder/hai-stack.git",
+      "skillPath": "skills/readme-beautifier/SKILL.md",
+      "skillFolderHash": "7c97dd7213e96530c4733658c6176384ba8dd58c",
+      "installedAt": "2026-07-10T09:04:31.581Z",
+      "updatedAt": "2026-07-10T09:04:31.581Z"
     }
   },
   "dismissed": {

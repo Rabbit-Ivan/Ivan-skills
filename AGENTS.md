@@ -1,7 +1,7 @@
 # Repository Guidelines
 
 ## 项目概述
-Ivan 的 Claude Code skill 管理中心（`Rabbit-Ivan/Ivan-skills`）。61 个 skill，611 文件，纯内容仓库。
+Ivan 的全局 AI Agent skill 管理中心（`Rabbit-Ivan/Ivan-skills`）。`skills/` 是唯一事实来源，当前正式管理 78 个 skill、678 个 skill 文件。Codex 直接读取 `~/.agents/skills`；本次纳管的 20 个 hai-stack skill 由 Claude Code 通过 `~/.claude/skills` 下的软链接使用，其他既有 skill 保持原安装形态。
 
 ## 安装
 ```bash
@@ -25,7 +25,7 @@ skills/<name>/
 ### 非标准子目录（部分 skill 特有）
 - `ooxml/`：docx、pptx 共享的 OOXML 模板与脚本
 - `data/`：ui-ux-pro-max 的设计数据集
-- `agents/`：cli-upgrade、static-residential-ip-assessor 的子 agent 配置
+- `agents/`：部分 skill 的 Agent 配置，例如 cli-upgrade、static-residential-ip-assessor 和 hai-stack 系列
 - `themes/`：theme-factory 的预设主题
 - `canvas-fonts/`：canvas-design 的字体文件（占 83 文件大部分）
 - `templates/`：planning-with-files 的计划模板
@@ -45,18 +45,23 @@ skills/<name>/
 - `obsidian-markdown`（621 行）— Obsidian 语法
 - `obsidian-bases`（619 行）— Obsidian 库视图
 
-低复杂度（<10 文件，标准结构）：其余 22 个 skill。
+低复杂度（<10 文件，标准结构）：其余采用标准目录结构的 skill；数量以当前仓库实时统计为准。
 
 ## 外部来源 Skill（.skill-lock.json 追踪）
-6 个 skill 从外部仓库安装，修改前确认来源：
-- `find-skills`、`planning-with-files`、`markitdown`、`frontend-slides`、`.agents`
-- `goalpro`：来源 `KimYx0207/GoalPro`
+外部来源由 `.skill-lock.json` 追踪，修改前确认来源：
+- `hylarucoder/hai-stack`：20 个 skill
+- `larksuite/cli`：19 个 skill
+- `KimYx0207/GoalPro`：`goalpro`
+- `anthropics/skills`、`remotion-dev/skills`、`inferen-sh/skills`：各 1 个 skill
+
+`Rabbit-Ivan/Ivan-skills` 是本仓库的正式分发来源，不视为外部上游。
 
 ## 跨 Skill 关联
 - docx ↔ pptx：共享 OOXML 脚本模式，修改 ooxml/ 时两者都需验证
 - markitdown：引用其他 skill 能力（PDF/DOCX 转换）
 - theme-factory：为其他输出型 skill（slides/docx/pptx）提供主题
 - ui-ux-pro-max 有中英双语版本（同名 skill，不同 description 语言）
+- hai-stack 系列以当前 `hai-*` / `geju` / `goudi` 命名为准，不保留功能重叠的旧名称
 
 ## 维护规范
 - 目录名统一 kebab-case

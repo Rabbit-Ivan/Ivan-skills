@@ -1,6 +1,13 @@
 # Ivan Skills 管理中心
 
-这个仓库用于统一管理我的 Claude Code skills，当前以 `skills/` 目录为唯一事实来源。
+这个仓库用于统一管理我的全局 AI Agent skills，当前以 `skills/` 目录为唯一事实来源。
+
+## 全局管理模型
+
+- Skill 正本：`~/.agents/skills/<skill>`，由本仓库统一版本管理。
+- Codex：直接读取 `~/.agents/skills`，无需在 `~/.codex/skills` 创建重复链接。
+- Claude Code：本次纳管的 20 个 hai-stack skill 通过 `~/.claude/skills/<skill>` 软链接到同一份正本；其他既有 skill 保持原安装形态。
+- 外部来源：统一记录在 `.skill-lock.json`，避免复制多份后产生版本漂移。
 
 ## 安装与同步
 
@@ -45,9 +52,15 @@ Ivan-skills/
 ```
 
 说明：
-- 当前正式管理 61 个 skill 目录。
+- 当前正式管理 78 个 skill 目录、678 个 skill 文件。
 - 每个 skill 至少包含 `SKILL.md`。
 - `skills_backup_20260214/` 仅作本地备份，不进入版本管理。
+
+## hai-stack 上游
+
+当前正式纳管 `hylarucoder/hai-stack` 的 20 个最新版 skill。上游内容保存在 `skills/` 中，Codex 直接读取，Claude Code 使用软链接；来源、路径和内容哈希由 `.skill-lock.json` 追踪。
+
+本次同步基线：`f9af2306f5bced6a199dc6ba155ea3cd318ee570`（2026-07-10）。
 
 ## 维护流程
 

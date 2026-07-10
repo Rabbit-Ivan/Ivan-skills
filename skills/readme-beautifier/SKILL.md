@@ -1,129 +1,143 @@
 ---
 name: readme-beautifier
-description: README 美化器。修复结构混乱、格式不统一的 README 文件，输出结构清晰、格式一致、视觉专业的版本。当用户请求美化 README、整理 README、README 排版、修复 README 格式时使用。触发词包括：美化 README、README 美化、整理 README、beautify README、fix README、README 排版、README 格式化。
+description: |
+  Produces a restructured, consistently formatted, professional-looking README (or similar markdown project doc such as CONTRIBUTING.md, docs/index.md, 项目说明.md) plus a short change summary — content untouched: nothing added, nothing removed, only structure and formatting fixed (heading hierarchy, lists, code blocks, tables, spacing). Use whenever the user asks to beautify, tidy, reorganize, reformat, format, or fix a README — and be pushy: fire even when the user just dumps a messy README and says 太乱了 / 看下 / 帮我弄一下, without ever saying "beautify". Triggers: 美化 README, README 美化, 整理 README, README 排版, README 格式化, README 太乱了, 看下我这个 README, beautify README, fix/format/clean up/tidy/polish/reformat README, reorganize readme, my readme looks messy/ugly, make my README look professional.
 ---
 
-# README 美化器
+# Readme Beautifier
 
-接收一份结构混乱或格式不统一的 README，输出结构清晰、格式一致、视觉专业的版本。
+## Overview
 
-## 核心原则
+Take a README whose structure is messy or whose formatting is inconsistent, and deliver a version with clear structure, consistent formatting, and a professional look.
 
-- **内容不增不减**：不编造信息，不删除有效内容，只做结构和格式层面的改善
-- **忠于原意**：保留作者的表达意图和语气，不做风格改写
-- **最小改动**：能小修的不大改，能调格式的不重写
+## Core Principles
 
-## 美化流程
+- **Content unchanged — nothing added, nothing removed**: do not invent information, do not delete valid content; improve only at the structure and formatting level.
+- **Faithful to the original meaning**: preserve the author's intent and tone; do not rewrite for style.
+- **Minimal change**: prefer a small fix over a big one; prefer adjusting formatting over rewriting.
+- **Respect the original; never force-fit**: keep every reasonable choice the original already made (section order, whether to include badges / a TOC / spaces between Chinese and English), and do not proactively add what is missing — apply the checklist below under this principle instead of restating it per item.
+
+## Workflow
 
 ```
-1. 读取 README → 理解项目是什么、面向谁
-2. 诊断问题 → 逐项检查下面的检查清单
-3. 制定方案 → 列出要改什么、为什么改
-4. 执行美化 → 输出完整的美化后版本
-5. 给出摘要 → 简要说明改了哪些地方
+1. Read the README → understand what the project is and who it is for
+2. Diagnose problems → check every item in the checklist below
+3. Plan the changes → list what to change and why
+4. Apply the beautification
+5. Deliver the summary
 ```
 
-## 检查清单
+Deliver steps 4 and 5 in the format defined under "Output" below.
 
-按优先级从高到低排列。每项只在确实存在问题时才修复。
+## Checklist
 
-### 1. 标题层级
+Ordered from highest to lowest priority. Fix an item only when the problem actually exists.
 
-- h1 只出现一次，用于项目名
-- 层级连续递增，不跳级（h1 → h3 是错的）
-- 同级标题的粒度对齐（不要一个 h2 是"安装"，另一个 h2 是"如何在 Docker 里用 volume 挂载配置文件"）
+### 1. Heading hierarchy
 
-### 2. 一句话描述
+- Use h1 exactly once, for the project name.
+- Keep levels consecutive — never skip (h1 → h3 is wrong).
+- Align granularity across same-level headings (do not have one h2 be "Install" and another h2 be "How to mount config files with a Docker volume").
 
-- 项目名下方紧跟一句话说清楚这个项目是什么、做什么
-- 用 `>` 引用块或普通段落均可，但要有
-- 如果原文已有但藏在中间，提到开头
+### 2. One-line description
 
-### 3. 段落结构
+- Place a single sentence right under the project name that says what the project is and does.
+- A `>` blockquote or a plain paragraph both work, but it must exist.
+- If the original has one buried in the middle, move it to the top.
 
-- 每个章节有明确的职责，不混杂多个主题
-- 常见的合理顺序：是什么 → 快速开始 → 用法 → 配置 → 目录结构 → 贡献 → 许可证
-- 不强制套模板——如果原文的顺序有道理，保留它
-- 空章节（只有标题没有内容）删掉或补一句说明
+### 3. Section structure
 
-### 4. 列表格式
+- Give every section a single clear responsibility; do not mix topics.
+- A common sensible order: what it is → quick start → usage → configuration → directory layout → contributing → license.
+- Delete empty sections (heading with no content) or add one explanatory sentence.
 
-- 同一个列表内的条目格式统一（全用 `-` 或全用 `*`，不混用）
-- 嵌套缩进一致（2 空格或 4 空格，不混用）
-- 有序列表用 `1.` 自动编号而非手动编号（避免插入条目后序号错乱）
-- 列表前后有空行
+### 4. List formatting
 
-### 5. 代码块
+- Keep item markers uniform within one list (all `-` or all `*`, never mixed).
+- Keep nesting indentation consistent (2 spaces or 4 spaces, never mixed).
+- Use `1.` auto-numbering for ordered lists instead of manual numbers (avoids renumbering when items are inserted).
+- Surround lists with blank lines.
 
-- 所有代码块标注语言（```bash / ```yaml / ```text 等）
-- 行内代码用反引号包裹：命令、文件名、变量名、包名
-- 命令示例中去掉不必要的 `$` 前缀（除非需要区分输入和输出）
-- 多行命令用代码块而非行内代码
+### 5. Code blocks
 
-### 6. 表格
+- Tag every code block with a language (```bash / ```yaml / ```text, etc.).
+- Wrap inline code in backticks: commands, file names, variable names, package names.
+- Strip unnecessary `$` prefixes from command examples (unless input must be distinguished from output).
+- Put multi-line commands in code blocks, not inline code.
 
-- 列对齐（不要求像素级对齐，但至少视觉上整齐）
-- 表头有意义
-- 如果表格只有两列且内容简短，考虑是否列表更合适
-- 如果列表有三个以上平行维度的信息，考虑是否表格更合适
+### 6. Tables
 
-### 7. 链接与引用
+- Align columns (pixel-perfect alignment is not required, but they should look tidy).
+- Make headers meaningful.
+- If a table has only two columns of short content, consider whether a list fits better.
+- If a list carries three or more parallel dimensions of information, consider whether a table fits better.
 
-- 链接文字有意义（不要 "点击这里"、"链接"）
-- 检查明显的死链格式（`[text]()` 空链接、`[text](TODO)` 占位符）
-- 相对路径与绝对路径的使用是否合理
+### 7. Links and references
 
-### 8. 空白与分隔
+- Make link text meaningful (no "click here", no "link").
+- Check for obviously broken link formats (`[text]()` empty links, `[text](TODO)` placeholders).
+- Check that relative vs absolute paths are used sensibly.
 
-- 标题前空一行
-- 段落之间空一行
-- 不要连续两个以上空行
-- 中英文之间加空格（如果原文大部分已加，则统一补齐；如果原文大部分没加，不强制加）
-- 列表和段落之间空一行
-- 文件以单个换行符结尾（无多余空行，也不缺换行）
+### 8. Whitespace and separation
 
-### 9. 徽章（Badges）
+- Put a blank line before headings.
+- Put a blank line between paragraphs.
+- Never allow more than two consecutive blank lines.
+- Spaces between Chinese and English: if the original mostly has them, fill in the gaps for consistency; if it mostly does not, follow the original.
+- Put a blank line between lists and paragraphs.
+- End the file with a single newline (no trailing blank lines, no missing newline).
 
-- 不主动添加徽章，除非原文已有但格式混乱
-- 如果原文有徽章，统一放在项目名下方、一句话描述上方
-- 徽章之间用空格分隔，不换行
+### 9. Badges
 
-### 10. 目录（TOC）
+- Tidy badges only if the original has them: gather them right below the project name and above the one-line description.
+- Separate badges with spaces, no line breaks.
 
-- 章节超过 6 个时建议添加目录
-- 章节 6 个以内不加目录（太短不需要导航）
-- 目录用链接列表，指向对应标题的锚点
-- 如果原文已有目录但锚点失效，修复而非删除
+### 10. Table of contents (TOC)
 
-## 不做的事
+- Suggest adding a TOC when there are more than 6 sections; do not add one at 6 or fewer.
+- Build the TOC as a link list pointing to the headings' anchors.
+- If the original already has a TOC with broken anchors, repair it rather than delete it.
 
-- **不加装饰性元素**：不加 emoji、分隔线、花哨的 ASCII art，除非原文已有
-- **不改技术内容**：不改命令、不改配置项、不改代码示例的逻辑
-- **不翻译**：不把中文翻成英文，也不反过来
-- **不补内容**：如果缺少"贡献指南"章节，不自动补一个——只在摘要里提一句"可以考虑补充"
-- **不改文件名**：输出的还是 README.md，不改成别的
+## Do not
 
-## 输出格式
+- **Do not add decorative elements**: no emoji, no horizontal rules, no fancy ASCII art, unless the original already has them.
+- **Do not change technical content**: do not alter commands, configuration options, or the logic of code examples.
+- **Do not translate**: do not turn Chinese into English or the reverse.
+- **Do not add content**: if a "Contributing" section is missing, do not auto-create one — only mention in the summary that it could be added.
+- **Do not rename the file**: the output stays README.md, never something else.
 
-直接输出美化后的完整 README 内容，然后附一段简短摘要：
+## Use a different skill when
+
+This skill handles only formatting and structure, never whether the content is correct. Content-level problems are out of scope — this skill never changes meaning. When the user says "check my README", distinguish the intent:
+
+- The user wants to confirm the README matches the code / config / API, or whether it is stale → use **hai-audit-docs-against-code**.
+- The user wants an internal-consistency / stale-content audit of the docs themselves (internal contradictions, no code comparison) → use **hai-audit-docs-internally**.
+- The user wants the content rewritten around the current conclusions because the doc drifted through rounds of discussion → use **hai-rewrite-doc**.
+- The user wants the layout beautified, the formatting unified, the structure straightened out → this skill.
+
+## Output
+
+Normal path: output the complete beautified README content directly, followed by a short summary.
 
 ```markdown
+<full beautified README.md content>
+
 ---
 
-**美化摘要**
+**Beautification summary**
 
-改动了以下几点：
-- ...
-- ...
+Changed the following:
 - ...
 
-建议后续补充（不在本次改动范围内）：
+Suggested follow-up additions (out of scope for this pass):
 - ...
 ```
 
-## 边界情况
+For the output format when the README is already clean and needs no changes (the check summary), see the end of [references/output-template.md](references/output-template.md). Both complete delivery templates live in that file — compare against it before finalizing.
 
-- **README 非常短（< 10 行）**：只做格式修复，不人为撑篇幅
-- **README 非常长（> 300 行）**：优先修复结构问题，格式问题只修最刺眼的
-- **多语言 README**：只美化当前文件，不动其他语言版本
-- **README 本身就很好**：说"格式已经很规范，没有需要改动的地方"，不强行改
+## Edge cases
+
+- **Very short README (< 10 lines)**: only fix formatting; do not pad the length.
+- **Very long README (> 300 lines)**: fix structural problems first; fix only the most glaring formatting problems.
+- **Multilingual README**: beautify only the current file; do not touch other language versions.
+- **README is already good**: do not force changes; reply using the "check summary" format at the end of references/output-template.md.

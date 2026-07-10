@@ -1,129 +1,151 @@
 ---
 name: clean-code-reviewer
-description: Analyze code quality based on "Clean Code" principles. Identify naming, function size, duplication, over-engineering, and magic number issues with severity ratings and refactoring suggestions. Use when the user requests code review, quality check, refactoring advice, Clean Code analysis, code smell detection, or mentions terms like 代码体检, 代码质量, 重构检查.
+description: Produces a severity-rated (高/中/低) Clean Code findings report across 7 dimensions (naming, function size/SRP, duplication/DRY, over-engineering/YAGNI, magic numbers, structural clarity, project conventions), each with a location and a behavior-preserving refactor suggestion — never changing functionality. Use whenever the user asks for a code review, quality check, refactor advice, or code-smell / Clean Code analysis, OR points at a file/function/diff and asks if it is well-written, too long, too repetitive, over-engineered, or poorly named — even casually, and even if they never say "review" ("I just wrote this, look it over", "does this look good before I commit"). Trigger on 代码体检, 代码质量, 重构检查, 代码审查, 这段代码写得怎么样, 帮我看看代码有没有问题, 有没有坏味道, 这函数是不是太长了, 命名规范吗, 魔法数字, 重复代码, 过度设计, and English like "is this code clean", "any code smells", "check this file".
 ---
 
 # Clean Code Review
 
-基于《代码整洁之道》原则，聚焦 5 个高收益检查维度。
+Grounded in the principles of *Clean Code* (Robert C. Martin), focused on 7 high-leverage check dimensions.
 
-## Review Workflow
+## Workflow
 
 ```
 Review Progress:
-- [ ] 1. Scan codebase: identify files to review
-- [ ] 2. Check each dimension (naming, functions, DRY, YAGNI, magic numbers)
+- [ ] 1. Scan codebase: identify files to review (default to recently changed code if scope is unspecified)
+- [ ] 2. Check each dimension (naming, functions, DRY, YAGNI, magic numbers, clarity, conventions)
 - [ ] 3. Rate severity (高/中/低) for each issue
-- [ ] 4. Generate report sorted by severity
+- [ ] 4. Generate report sorted by severity (highest first)
 ```
+
+Severity reflects maintainability impact, so the report leads with what to fix first. Prefer the few highest-leverage findings over an exhaustive list of 低 smells — a signal-dense report the human acts on beats a long one they ignore.
+
+When the codebase is primarily Python or Go, consult [references/language-patterns.md](references/language-patterns.md) for language-specific smells before finalizing.
+
+## Core Principle: Behavior Preservation
+
+Every suggestion targets only **how the code is implemented** — never suggest changing the code's functionality, output, or behavior.
 
 ## Check Dimensions
 
-### 1. 命名问题【有意义的命名】
+These are the detection signals and thresholds — the load-bearing decision criteria. Full ❌/✅ worked examples for dimensions 1–5 live in [references/detailed-examples.md](references/detailed-examples.md); read it when you need richer cases or are unsure a finding qualifies.
 
-检查标志：
-- `data1`, `temp`, `result`, `info`, `obj` 等无意义命名
-- 同一概念多种命名（`get`/`fetch`/`retrieve` 混用）
+### 1. Naming Problems (Meaningful Names)
 
-```typescript
-// ❌ 
-const d = new Date();
-const data1 = fetchUser();
-
-// ✅ 
-const currentDate = new Date();
-const userProfile = fetchUser();
-```
-
-### 2. 函数问题【函数短小 + SRP】
-
-检查标志：
-- 函数超过 **100 行**
-- 参数超过 **3 个**
-- 函数做多件事
+Detection signals:
+- Meaningless names like `data1`, `temp`, `result`, `info`, `obj`
+- Multiple names for the same concept (mixing `get`/`fetch`/`retrieve`)
+- Booleans missing an `is`/`has`/`can`/`should` prefix
 
 ```typescript
-// ❌ 7 个参数
-function processOrder(user, items, address, payment, discount, coupon, notes)
-
-// ✅ 使用参数对象
-interface OrderParams { user: User; items: Item[]; shipping: Address; payment: Payment }
-function processOrder(params: OrderParams)
+const data1 = fetchUser();   // ❌  →  const userProfile = fetchUser();  // ✅
 ```
 
-### 3. 重复问题【DRY】
+### 2. Function Problems (Small Functions + SRP)
 
-检查标志：
-- 相似的 if-else 结构
-- 相似的数据转换/错误处理逻辑
-- Copy-paste 痕迹
+Detection signals:
+- Function exceeds **100 lines**
+- More than **3 parameters** (use a parameter object instead)
+- Function does multiple things (violates Single Responsibility)
+- Function name implies read-only but it has side effects
 
-### 4. 过度设计【YAGNI】
+### 3. Duplication (DRY)
 
-检查标志：
-- 从未为 true 的 `if (config.legacyMode)` 分支
-- 只有一个实现的接口
-- 无用的 try-catch 或 if-else
+Detection signals:
+- Similar if-else structures
+- Similar data-transformation / error-handling logic
+- Copy-paste traces
+
+### 4. Over-Engineering (YAGNI)
+
+Detection signals:
+- `if (config.legacyMode)` branches that are never true (dead code)
+- Interfaces with only one implementation
+- Over-defensive / useless try-catch or if-else
+
+### 5. Magic Numbers (Avoid Hardcoding)
+
+Detection signals:
+- Bare numbers with no explanation (`retryCount > 3`, `setTimeout(fn, 86400000)`)
+- Hardcoded strings, status codes, time constants
 
 ```typescript
-// ❌ YAGNI 违反：从未使用的兼容代码
-if (config.legacyMode) {
-  // 100 行兼容代码
-}
+if (retryCount > 3) {}   // ❌  →  const MAX_RETRY_COUNT = 3; if (retryCount > MAX_RETRY_COUNT) {}  // ✅
 ```
 
-### 5. 魔法数字【避免硬编码】
+### 6. Structural Clarity (Readability First)
 
-检查标志：
-- 裸露数字无解释
-- 硬编码字符串
+Detection signals:
+- Nested ternary operators
+- Overly compact one-liners
+- Deep conditional nesting (**> 3 levels**) — prefer guard clauses with early returns
 
-```typescript
-// ❌ 
-if (retryCount > 3) // 3 是什么？
-setTimeout(fn, 86400000) // 这是多久？
+### 7. Project Conventions (Consistency)
 
-// ✅ 
-const MAX_RETRY_COUNT = 3;
-const ONE_DAY_MS = 24 * 60 * 60 * 1000;
-```
+Detection signals:
+- Disordered import order (external libraries vs internal modules)
+- Inconsistent function declaration style
+- Inconsistent naming conventions (mixing camelCase and snake_case)
+
+> [!TIP]
+> Source project conventions from the project root `CLAUDE.md` / `AGENTS.md`, plus linter configs (`.eslintrc`, `.prettierrc`, ruff/flake8 config).
 
 ## Severity Levels
 
-| 级别 | 标准 |
-|------|------|
-| 高 | 影响可维护性/可读性，应立即修复 |
-| 中 | 有改进空间，建议修复 |
-| 低 | 代码气味，可选优化 |
+Use 高 / 中 / 低 as the literal severity labels in the report — they are part of the output contract.
 
-## Output Format
+| Level | Criteria |
+|------|------|
+| 高 (High) | Hurts maintainability/readability; fix immediately |
+| 中 (Medium) | Room for improvement; fix recommended |
+| 低 (Low) | Code smell; optional optimization |
+
+## Output
+
+Emit a Summary first, then P-numbered findings sorted by severity, then patterns worth keeping and any tests needed to refactor safely. Skeleton (read [references/output-template.md](references/output-template.md) before finalizing — it is the full, canonical shape):
 
 ```markdown
-### [问题类型]: [简述]
+# Clean Code Review: <scope>
 
-- **原则**: [Clean Code 原则]
-- **位置**: `文件:行号`
-- **级别**: 高/中/低
-- **问题**: [具体描述]
-- **建议**: [修复方向]
+## Summary
+<the highest-leverage maintainability risk, one paragraph>
+
+## Findings
+
+### P1: <issue title>
+- **原则**: <命名 / 单一职责 / DRY / YAGNI / 魔法数字 / 结构清晰度 / 项目规范>
+- **位置**: `<file>:<line>`
+- **级别**: 高 / 中 / 低
+- **问题**: <what makes the code harder to read, change, or test>
+- **建议**: <behavior-preserving refactor direction>
+- **Why now**: <risk if left as-is>
+
+## Good Patterns To Keep
+- <implementation choice worth preserving>
+
+## Test Gaps
+- <tests needed to protect behavior during the refactor>
 ```
 
 ## References
 
-**Detailed examples**: See [references/detailed-examples.md](references/detailed-examples.md)
-- 各维度的完整案例（命名、函数、DRY、YAGNI、魔法数字）
-
-**Language patterns**: See [references/language-patterns.md](references/language-patterns.md)
-- TypeScript/JavaScript 常见问题
-- Python 常见问题
-- Go 常见问题
+- [references/output-template.md](references/output-template.md) — the full canonical report shape; read before finalizing output.
+- [references/detailed-examples.md](references/detailed-examples.md) — full ❌/✅ worked cases for the 5 core dimensions (naming, functions, DRY, YAGNI, magic numbers); read when you need richer cases or are unsure a finding qualifies.
+- [references/language-patterns.md](references/language-patterns.md) — language-specific smells for TypeScript/JavaScript, Python, and Go; consult when the codebase is primarily one of these languages.
 
 ## Multi-Agent Parallel
 
-按以下维度拆分给多 agent 并行：
+When parallelizing across subagents, split the work along one axis, then dedupe and reconcile severity ratings when merging:
 
-1. **按检查维度** - 5 维度各一个 agent
-2. **按模块/目录** - 不同模块各一个 agent
-3. **按语言** - TypeScript、Python、Go 各一个 agent
+1. **By check dimension** — one agent per dimension (7 total)
+2. **By module/directory** — one agent per module
+3. **By language** — one agent each for TypeScript, Python, Go
+4. **By file type** — components, hooks, utility functions, type definitions
 
-汇总时需去重和统一严重程度评定。
+## Use a different skill when
+
+This skill reports file/function-level Clean Code findings and does not modify code. Route elsewhere when:
+
+- **Architecture / module boundaries / abstraction quality** (system-level, APoSD) → `hai-architecture`.
+- **Eliminating `any` / TypeScript type safety** → `ts-type-safety-reviewer`.
+- **Actually applying the refactors** (not just reporting) → `code-simplifier`.
+- **React component design** (consumer API, data flow, testability) → `component-diagnosis` / `react-component-diagnosis`.
