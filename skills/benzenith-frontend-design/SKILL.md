@@ -1,34 +1,45 @@
 ---
 name: benzenith-frontend-design
-description: BenZenith 品牌专用前端设计与UI实现规范。用于生成或优化 BenZenith 官网/落地页/活动页/电商页面/组件（React/Next.js/HTML/CSS/Tailwind 等），或根据设计稿/截图进行高还原实现；要求输出可直接落地的 production-grade 代码与清晰的设计决策，并强制遵循 BenZenith 的品牌调性（东方极简、珠宝级质感、水/墨肌理、黑金与温润中性色体系），避免通用模板化“AI slop”界面。
+description: BenZenith 品牌专用前端设计与 UI 实现规范。用于生成或优化 BenZenith 官网、系列页、单品页、品牌故事、展览页、落地页、活动页、电商页面和组件，或根据设计稿、截图、参考链接进行高还原实现。输出 production-grade Next.js/React/Tailwind/HTML/CSS 代码，并强制遵循东方极简、珠宝展陈、水墨结构性视觉和黑金点睛的品牌体系。
 ---
 
 # BenZenith Frontend Design
 
-## Load references first
-- Read `references/brand-tokens.md` before做任何视觉决策。
-- 当涉及按钮/卡片/背景肌理/动效实现时，再读 `references/ui-recipes.md`。
+## Reference routing
 
-## Design intent (fixed for BenZenith)
-- 固定审美方向：luxury/refined + Eastern minimal + water/ink texture + sharp gold accents。
-- 禁止漂移到其他审美（例如：紫色渐变白底、硅谷 SaaS dashboard、卡通/玩具感、过度圆润和糖果色）。
+- Always read `references/brand-tokens.md` and `references/ui-recipes.md` before making visual decisions.
+- For official-site pages, also read `references/layout-specs-pc.md`, `references/page-templates.md`, and `references/copy-style.md`.
+- When ink, grain, texture, or atmospheric backgrounds are involved, read `references/ink-backgrounds.md`.
+
+## Design intent
+
+- Use Eastern minimalism, gallery-like jewelry presentation, structural ink composition, warm neutrals, and restrained gold accents.
+- Avoid SaaS dashboards, large colorful gradients, candy colors, excessive rounded cards, heavy glassmorphism, and generic component-library layouts.
+- Treat ink and texture as low-contrast composition, never as decorative stickers that compete with the product.
+
+## Modes
+
+### Official-site mode
+
+Use the closest template from `page-templates.md` for Home, Series landing, Product detail, Brand story, or Exhibition pages. Lock the desktop baseline and key spacing from `layout-specs-pc.md`, then define the mobile collapse strategy.
+
+### General branded-surface mode
+
+Use this mode for campaign pages, e-commerce surfaces, standalone components, or screenshot reproduction. Keep the shared tokens and interaction recipes, but do not force an official-site template when the content model does not fit. State any deliberate deviation from the site specification.
 
 ## Workflow
-1) Clarify brief quickly  
-- 明确页面类型（官网/电商/活动页）、信息层级、目标动作（CTA）、技术栈（Next.js/React/Tailwind/纯 HTML）。
-- 若用户给了设计稿/截图：先提炼 layout + tokens + 组件清单，再编码。
 
-2) Commit to tokens  
-- 所有颜色、字体、圆角、阴影、间距、动效必须来自 `brand-tokens.md`（必要时可在 token 范围内做深浅阶）。
-
-3) Build production-grade UI  
-- 输出真实可运行代码；组件拆分清晰；移动端优先保证排版与可读性。
-- 强制可访问性：对比度、键盘可用、focus states、语义标签。
-
-4) Make it feel “crafted”  
-- 细节优先：字距/行高、分割线、hover/press、图片裁切、栅格与留白。
-- 动效克制但高级：低频、高质感、带“水感”的 easing。
+1. Identify the page type, target action, input references, and implementation stack.
+2. Extract the information hierarchy, module list, layout constraints, and reusable components.
+3. Lock tokens, typography, CTA hierarchy, imagery treatment, and responsive behavior before coding.
+4. Produce complete runnable code with semantic markup, keyboard access, focus states, contrast, and meaningful image alt text.
+5. Self-check brand consistency, spacing, CTA form, mobile behavior, image cropping, and animation restraint.
 
 ## Output contract
-- 给出：设计决策摘要（不超过 10 条）、关键 tokens（CSS variables 或 Tailwind theme 扩展）、以及完整代码（组件/页面）。
-- 避免：长篇泛泛解释、与 BenZenith 无关的视觉风格发散。
+
+Deliver unless the user explicitly narrows the request:
+
+1. A design-decision summary of no more than 10 actionable points.
+2. Key CSS variables or Tailwind theme extensions.
+3. Complete runnable page or component code.
+4. A concise responsive strategy and any deliberate specification deviations.

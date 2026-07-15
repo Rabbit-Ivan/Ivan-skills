@@ -60,18 +60,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/Rabbit-Ivan/Ivan-skills.git",
       "skillPath": "skills/benzenith-frontend-design/SKILL.md",
-      "skillFolderHash": "99703e0c48c2476dd53c0131f4b75cd983f0b91f",
+      "skillFolderHash": "ac1c2c982937ad231b13ce4757883ec2cd627581",
       "installedAt": "2026-03-08T11:00:16.904Z",
-      "updatedAt": "2026-03-08T11:00:16.904Z"
-    },
-    "benzenith-frontend-design2": {
-      "source": "Rabbit-Ivan/Ivan-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/Rabbit-Ivan/Ivan-skills.git",
-      "skillPath": "skills/benzenith-frontend-design2/SKILL.md",
-      "skillFolderHash": "a4a06e34be8fb5fa4470b17f5c7f4cdd84d2439d",
-      "installedAt": "2026-03-08T11:00:17.404Z",
-      "updatedAt": "2026-03-08T11:00:17.404Z"
+      "updatedAt": "2026-07-15T07:47:36.000Z"
     },
     "brand-guidelines": {
       "source": "Rabbit-Ivan/Ivan-skills",
@@ -127,15 +118,6 @@
       "installedAt": "2026-03-08T11:00:20.956Z",
       "updatedAt": "2026-03-08T11:00:20.956Z"
     },
-    "Excel Analysis": {
-      "source": "Rabbit-Ivan/Ivan-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/Rabbit-Ivan/Ivan-skills.git",
-      "skillPath": "skills/excel-analysis/SKILL.md",
-      "skillFolderHash": "9ab82820ec536e045a9b7c841cf5bce417315b68",
-      "installedAt": "2026-03-08T11:00:21.439Z",
-      "updatedAt": "2026-03-08T11:00:21.439Z"
-    },
     "frontend-design": {
       "source": "Rabbit-Ivan/Ivan-skills",
       "sourceType": "github",
@@ -176,10 +158,10 @@
       "source": "Rabbit-Ivan/Ivan-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/Rabbit-Ivan/Ivan-skills.git",
-      "skillPath": "skills/n8n-gen-skill/SKILL.md",
-      "skillFolderHash": "7c5f76e117230f5bcd89b507c4e9958267858e52",
+      "skillPath": "skills/n8n-gen/SKILL.md",
+      "skillFolderHash": "00197513183c9eb3cdd0943ba8cec9bc2f6d849d",
       "installedAt": "2026-03-08T11:00:25.776Z",
-      "updatedAt": "2026-03-08T11:00:25.776Z"
+      "updatedAt": "2026-07-15T07:47:36.000Z"
     },
     "obsidian-bases": {
       "source": "Rabbit-Ivan/Ivan-skills",
@@ -226,14 +208,14 @@
       "installedAt": "2026-03-08T11:00:28.803Z",
       "updatedAt": "2026-03-08T11:00:28.803Z"
     },
-    "product-manager": {
+    "prd-intake": {
       "source": "Rabbit-Ivan/Ivan-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/Rabbit-Ivan/Ivan-skills.git",
-      "skillPath": "skills/product-manager/SKILL.md",
-      "skillFolderHash": "9f5d5b2acfc8ebbfabe0c0d6613a78916d1a45c7",
+      "skillPath": "skills/prd-intake/SKILL.md",
+      "skillFolderHash": "ea299cceaabb5a8a463a472ad41a1a8802f82cae",
       "installedAt": "2026-03-08T11:00:29.272Z",
-      "updatedAt": "2026-03-08T11:00:29.272Z"
+      "updatedAt": "2026-07-15T07:47:36.000Z"
     },
     "seo-review": {
       "source": "Rabbit-Ivan/Ivan-skills",
@@ -253,14 +235,14 @@
       "installedAt": "2026-03-08T11:00:30.306Z",
       "updatedAt": "2026-03-08T11:00:30.306Z"
     },
-    "skill-creator": {
-      "source": "anthropics/skills",
+    "skill-creator-evals": {
+      "source": "Rabbit-Ivan/Ivan-skills",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/anthropics/skills.git",
-      "skillPath": "skills/skill-creator/SKILL.md",
-      "skillFolderHash": "98a510d1cfef9f82c3b1eec200229ca68725e613",
+      "sourceUrl": "https://github.com/Rabbit-Ivan/Ivan-skills.git",
+      "skillPath": "skills/skill-creator-evals/SKILL.md",
+      "skillFolderHash": "f36f7a4467967d8f7274bcb38fe8ffb0f4061817",
       "installedAt": "2026-03-11T03:24:10.000Z",
-      "updatedAt": "2026-03-11T03:52:20.716Z"
+      "updatedAt": "2026-07-15T07:47:36.000Z"
     },
     "remotion-best-practices": {
       "source": "remotion-dev/skills",

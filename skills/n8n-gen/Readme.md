@@ -7,7 +7,7 @@ An intelligent agent skill that automates the research, design, and generation o
 Navigate to the skill directory:
 
 ```bash
-cd .claude-plugin/n8n-gen-skill
+cd .claude-plugin/n8n-gen
 
 ```
 
@@ -108,7 +108,7 @@ This skill is designed to be orchestrated by Claude Code (or compatible Agentic 
 ## Directory Structure
 
 ```text
-n8n-gen-skill/
+n8n-gen/
 ├── skills.md              # Skill definition for Claude
 ├── package.json           # Dependencies
 ├── index.js               # Main entry point

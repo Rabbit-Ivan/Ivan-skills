@@ -1,7 +1,7 @@
 # Repository Guidelines
 
 ## 项目概述
-Ivan 的全局 AI Agent skill 管理中心（`Rabbit-Ivan/Ivan-skills`）。`skills/` 是唯一事实来源，当前正式管理 78 个 skill、678 个 skill 文件。Codex 直接读取 `~/.agents/skills`；本次纳管的 20 个 hai-stack skill 由 Claude Code 通过 `~/.claude/skills` 下的软链接使用，其他既有 skill 保持原安装形态。
+Ivan 的全局 AI Agent skill 管理中心（`Rabbit-Ivan/Ivan-skills`）。`skills/` 是唯一事实来源，当前正式管理 76 个 skill、675 个 skill 文件。Codex 直接读取 `~/.agents/skills`；Claude Code 通过 `~/.claude/skills/<skill>` 软链接使用同一份正本，不保留重复的实体副本。
 
 ## 安装
 ```bash
@@ -52,9 +52,10 @@ skills/<name>/
 - `hylarucoder/hai-stack`：20 个 skill
 - `larksuite/cli`：19 个 skill
 - `KimYx0207/GoalPro`：`goalpro`
-- `anthropics/skills`、`remotion-dev/skills`、`inferen-sh/skills`：各 1 个 skill
+- `remotion-dev/skills`、`inferen-sh/skills`：各 1 个 skill
 
 `Rabbit-Ivan/Ivan-skills` 是本仓库的正式分发来源，不视为外部上游。
+`skill-creator-evals` 基于 Anthropic skill-creator 做本地适配，现由本仓库维护和分发。
 
 ## 跨 Skill 关联
 - docx ↔ pptx：共享 OOXML 脚本模式，修改 ooxml/ 时两者都需验证
@@ -62,6 +63,10 @@ skills/<name>/
 - theme-factory：为其他输出型 skill（slides/docx/pptx）提供主题
 - ui-ux-pro-max 有中英双语版本（同名 skill，不同 description 语言）
 - hai-stack 系列以当前 `hai-*` / `geju` / `goudi` 命名为准，不保留功能重叠的旧名称
+- prd-intake → hai-prd：前者整理多源需求输入，后者负责正式 PRD
+- Codex 内置 skill-creator ↔ skill-creator-evals：前者负责基础创建，后者负责评测、基准测试和触发优化
+- remotion-best-practices：Claude Code 使用仓库版本，Codex 优先使用 `remotion:remotion-best-practices` 插件版本
+- benzenith-frontend-design：统一承载官网与通用品牌页面规范，按任务类型加载对应参考资料
 
 ## 维护规范
 - 目录名统一 kebab-case

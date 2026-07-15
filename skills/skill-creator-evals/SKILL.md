@@ -1,16 +1,16 @@
 ---
-name: skill-creator
-description: Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, run evals to test a skill, benchmark skill performance with variance analysis, or optimize a skill's description for better triggering accuracy.
+name: skill-creator-evals
+description: Evaluate and optimize agent skills through realistic test prompts, benchmark runs, qualitative review, variance analysis, and trigger-description tuning. Use when users want to test an existing or draft skill, compare versions, measure performance, diagnose triggering accuracy, or iterate from evaluation evidence. For basic skill creation or structural updates without an evaluation loop, use the system skill-creator.
 ---
 
-# Skill Creator
+# Skill Creator Evals
 
-A skill for creating new skills and iteratively improving them.
+A skill for evaluating and iteratively improving existing or draft skills. It may help produce a draft when needed for an evaluation loop, but basic skill creation belongs to the system `skill-creator`.
 
-At a high level, the process of creating a skill goes like this:
+At a high level, the evaluation and improvement process goes like this:
 
-- Decide what you want the skill to do and roughly how it should do it
-- Write a draft of the skill
+- Identify the target behavior and the skill version under evaluation
+- Prepare or revise a draft when no testable version exists
 - Create a few test prompts and run claude-with-access-to-the-skill on them
 - Help the user evaluate the results both qualitatively and quantitatively
   - While the runs happen in the background, draft some quantitative evals if there aren't any (if there are some, you can either use as is or modify if you feel something needs to change about them). Then explain them to the user (or if they already existed, explain the ones that already exist)
@@ -224,7 +224,7 @@ Once all runs are done:
 
 1. **Grade each run** — spawn a grader subagent (or grade inline) that reads `agents/grader.md` and evaluates each assertion against the outputs. Save results to `grading.json` in each run directory. The grading.json expectations array must use the fields `text`, `passed`, and `evidence` (not `name`/`met`/`details` or other variants) — the viewer depends on these exact field names. For assertions that can be checked programmatically, write and run a script rather than eyeballing it — scripts are faster, more reliable, and can be reused across iterations.
 
-2. **Aggregate into benchmark** — run the aggregation script from the skill-creator directory:
+2. **Aggregate into benchmark** — run the aggregation script from the skill-creator-evals directory:
    ```bash
    python -m scripts.aggregate_benchmark <workspace>/iteration-N --skill-name <name>
    ```
@@ -235,7 +235,7 @@ Put each with_skill version before its baseline counterpart.
 
 4. **Launch the viewer** with both qualitative outputs and quantitative data:
    ```bash
-   nohup python <skill-creator-path>/eval-viewer/generate_review.py \
+   nohup python <skill-creator-evals-path>/eval-viewer/generate_review.py \
      <workspace>/iteration-N \
      --skill-name "my-skill" \
      --benchmark <workspace>/iteration-N/benchmark.json \
