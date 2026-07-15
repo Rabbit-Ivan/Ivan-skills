@@ -631,6 +631,16 @@
       "skillFolderHash": "7c97dd7213e96530c4733658c6176384ba8dd58c",
       "installedAt": "2026-07-10T09:04:31.581Z",
       "updatedAt": "2026-07-10T09:04:31.581Z"
+    },
+    "neat-freak": {
+      "source": "KKKKhazix/khazix-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/KKKKhazix/khazix-skills.git",
+      "ref": "main",
+      "skillPath": "neat-freak/SKILL.md",
+      "skillFolderHash": "f33d9340e376d208bc2dbdff834eba338bcadeeb",
+      "installedAt": "2026-07-15T07:04:23.355Z",
+      "updatedAt": "2026-07-15T07:04:23.355Z"
     }
   },
   "dismissed": {
@@ -638,15 +648,18 @@
   },
   "lastSelectedAgents": [
     "amp",
+    "antigravity",
+    "antigravity-cli",
     "cline",
     "codex",
     "cursor",
+    "deepagents",
     "gemini-cli",
     "github-copilot",
-    "kimi-cli",
+    "kimi-code-cli",
     "opencode",
     "warp",
-    "claude-code",
-    "antigravity"
+    "zed",
+    "claude-code"
   ]
 }
