@@ -623,6 +623,16 @@
       "skillFolderHash": "f33d9340e376d208bc2dbdff834eba338bcadeeb",
       "installedAt": "2026-07-15T07:04:23.355Z",
       "updatedAt": "2026-07-15T07:04:23.355Z"
+    },
+    "leader": {
+      "source": "KKKKhazix/khazix-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/KKKKhazix/khazix-skills.git",
+      "ref": "main",
+      "skillPath": "leader/SKILL.md",
+      "skillFolderHash": "0a0f82e3c21ddde847de286704dd73212c86c2bb",
+      "installedAt": "2026-07-27T02:35:39.214Z",
+      "updatedAt": "2026-07-27T02:35:39.214Z"
     }
   },
   "dismissed": {
